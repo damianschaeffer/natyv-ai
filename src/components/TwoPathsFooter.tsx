@@ -15,7 +15,7 @@ import {
   Target,
   Compass,
 } from "lucide-react";
-import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
+import { MyAgentMark } from "@/components/brand/MyAgentLogo";
 
 // Final binary fork — anyone who scrolled to the bottom without clicking
 // gets one last clean choice between the two offers. Cards intentionally
@@ -152,7 +152,7 @@ const TwoPathsFooter = () => {
                   }}
                   aria-hidden="true"
                 >
-                  <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+                  <MyAgentMark />
                 </span>
                 <span style={{ whiteSpace: "nowrap" }}>
                   <span style={{ color: "hsl(var(--primary))" }}>My</span>

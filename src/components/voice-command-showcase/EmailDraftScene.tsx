@@ -3,7 +3,7 @@
 // Pairs with email-draft-reply cinematic clip. Animates compose window slide-in,
 // To/Subject fill, body typing, attachment, and SEND lock.
 import { motion, AnimatePresence } from "framer-motion";
-import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
+import { MyAgentMark } from "@/components/brand/MyAgentLogo";
 
 const BRAND_BLUE = "#1077FA";
 const INK = "#f8fafc";
@@ -81,7 +81,7 @@ export function EmailDraftScene({ timelinePosition }: { timelinePosition: number
               justifyContent: "center",
             }}
           >
-            <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+            <MyAgentMark />
           </div>
           <span style={{ fontSize: 10, fontWeight: 600 }}>
             <span style={{ color: BRAND_BLUE }}>My</span>

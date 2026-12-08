@@ -18,6 +18,11 @@
  *                      content where the product needs to introduce
  *                      itself.
  *
+ * The mark is the live, kinetic AgentMark (the same component as get-myagent.com
+ * and app.get-myagent.com). It plays the approved rotation and falls back to
+ * the static glance pose under prefers-reduced-motion. Use `MyAgentMark` for
+ * small chips; it fills its container.
+ *
  * Architecture: every dimension is expressed in `em` units relative to
  * the wrapper's font-size. Setting `font-size` (via the `height` prop)
  * scales the entire asset as one cohesive unit — no element can drift
@@ -27,103 +32,138 @@
  *     the lockup scales fluidly with the viewport.
  */
 
-import myAgentLockupDark from "@/assets/brand/myagent/myagent-lockup-dark-20261208.png";
-import myAgentLockupLight from "@/assets/brand/myagent/myagent-lockup-light-20261208.png";
-import myAgentMark from "@/assets/brand/myagent/myagent-mark-20261208.png";
+import type { CSSProperties } from "react";
+import { AgentMark, AgentMarkLoop } from "./AgentMark";
 
 const TAGLINE = "Your Personal AI Agent";
+const ACCENT = "hsl(var(--primary))";
+/** Mark size relative to the wordmark (the approved lockup ratio). */
+const MARK_RATIO = 1.36;
 
 const toFontSize = (height: number | string) =>
   typeof height === "number" ? `${height}px` : height;
 
-/**
- * MyAgent logo — the squircle agent mark (approved 2026-12-08: 3D squircle
- * head turned up-right, squircle eyes) + the "MyAgent" wordmark in Poppins 700 ("My" in primary blue,
- * "Agent" in white). Default height 56px.
- */
-export const MyAgentLogo = ({ height = 56 }: { height?: number | string }) => {
-  return (
-    <span
-      role="img"
-      aria-label="MyAgent"
-      style={{
-        // Setting font-size here makes 1em = the requested logo height
-        // throughout the children. Every dimension below is em-relative
-        // so the logo scales as one unit when this value changes.
-        fontSize: toFontSize(height),
-        display: "inline-flex",
-        alignItems: "center",
-        height: "1em",
-        gap: "0.25em",
-        lineHeight: 1,
-      }}
-    >
-      <img
-        src={myAgentMark}
-        alt=""
-        aria-hidden="true"
-        style={{ width: "1.15em", height: "1.15em", display: "block", flexShrink: 0 }}
-      />
-      <span
-        style={{
-          fontFamily: "Poppins, sans-serif",
-          fontWeight: 700,
-          fontSize: "1em",
-          lineHeight: 1,
-          whiteSpace: "nowrap",
-          letterSpacing: "-0.02em",
-        }}
-      >
-        <span style={{ color: "hsl(var(--primary))" }}>My</span>
-        <span style={{ color: "#ffffff" }}>Agent</span>
-      </span>
-    </span>
-  );
+const wordmarkStyle: CSSProperties = {
+  fontFamily: "Poppins, sans-serif",
+  fontWeight: 700,
+  lineHeight: 1,
+  whiteSpace: "nowrap",
+  letterSpacing: "-0.02em",
 };
 
+const Wordmark = ({ size }: { size: string }) => (
+  <span style={{ ...wordmarkStyle, fontSize: size, display: "block" }}>
+    <span style={{ color: ACCENT }}>My</span>
+    <span style={{ color: "hsl(var(--foreground))" }}>Agent</span>
+  </span>
+);
+
+const Rule = ({ style }: { style?: CSSProperties }) => (
+  <span aria-hidden="true" style={{ display: "block", height: "max(1.5px, 0.1em)", background: ACCENT, borderRadius: 1, ...style }} />
+);
+
+const Tagline = () => (
+  <span
+    style={{
+      fontFamily: "Poppins, sans-serif",
+      fontWeight: 500,
+      fontSize: "1em",
+      lineHeight: 1,
+      whiteSpace: "nowrap",
+      letterSpacing: "0.01em",
+      color: "hsl(var(--foreground) / 0.85)",
+    }}
+  >
+    {TAGLINE}
+  </span>
+);
+
+/** The kinetic squircle mark, sized to fill its container (for chips and buttons). */
+export const MyAgentMark = ({ animate = true }: { animate?: boolean }) =>
+  animate ? <AgentMarkLoop fill color={ACCENT} /> : <AgentMark fill color={ACCENT} state="glance" still />;
+
 /**
- * MyAgent full brand lockup — logo + eyebrow rules + the canonical
- * tagline "Your Personal AI Agent".
- *
- * All proportions are em-relative to the wrapper's font-size, so the
- * lockup scales uniformly. Pass `height="clamp(36px, 6vw, 68px)"` for
- * fluid scaling with viewport width.
- *
- * Geometry (constant at every scale):
- *   • mark → wordmark gap = 0.25em
- *   • eyebrow rules thickness = 0.045em (scales with the rest)
- *   • tagline font-size = 0.297em (sized so its natural width fills
- *     the available column edge-to-edge)
- *   • tagline → eyebrow padding = 0.25em on both sides (mirrored)
+ * MyAgent logo — the kinetic squircle agent mark + the "MyAgent" wordmark in
+ * Poppins 700 ("My" in primary blue, "Agent" in the foreground colour).
+ * `height` is the wordmark size. Default 56px.
  */
-export const MyAgentLockup = ({ height = 56 }: { height?: number | string }) => {
+export const MyAgentLogo = ({ height = 56, animate = true }: { height?: number | string; animate?: boolean }) => (
+  <span
+    role="img"
+    aria-label="MyAgent"
+    style={{ fontSize: toFontSize(height), display: "inline-flex", alignItems: "center", gap: `${0.3 * MARK_RATIO}em`, lineHeight: 1 }}
+  >
+    <span style={{ width: `${MARK_RATIO}em`, height: `${MARK_RATIO}em`, flex: "none" }}>
+      <MyAgentMark animate={animate} />
+    </span>
+    <Wordmark size="1em" />
+  </span>
+);
+
+/**
+ * MyAgent full brand lockup — kinetic mark + wordmark + tagline rule.
+ *
+ * `height` is the wordmark size; everything else is em-relative to it, so the
+ * lockup scales as one unit (pass a clamp() for fluid sizing).
+ *
+ *   • layout "inline" (default): mark left of the wordmark. The tagline starts
+ *     exactly under the "M" and a rule runs from its end to the end of the
+ *     wordmark; the mark's ground shadow owns the space under the mark.
+ *   • layout "stacked": mark centred above the wordmark, tagline centred
+ *     under it between two rules that span the wordmark.
+ */
+export const MyAgentLockup = ({
+  height = 56,
+  layout = "inline",
+  animate = true,
+}: {
+  height?: number | string;
+  layout?: "inline" | "stacked";
+  animate?: boolean;
+}) => {
+  const markProps = { color: ACCENT, grounded: true, fill: true } as const;
+  const mark = animate ? <AgentMarkLoop {...markProps} /> : <AgentMark {...markProps} state="glance" still />;
+
+  if (layout === "stacked") {
+    const m = 1.75;
+    return (
+      <span
+        role="img"
+        aria-label="MyAgent — Your Personal AI Agent"
+        style={{ fontSize: toFontSize(height), display: "inline-flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}
+      >
+        <span style={{ width: `${m}em`, height: `${m}em`, marginBottom: `${0.5}em` }}>{mark}</span>
+        <Wordmark size="1em" />
+        <span style={{ display: "flex", alignItems: "center", alignSelf: "stretch", gap: "0.5em", fontSize: "0.28em", marginTop: "0.85em" }}>
+          <Rule style={{ flex: 1 }} />
+          <Tagline />
+          <Rule style={{ flex: 1 }} />
+        </span>
+      </span>
+    );
+  }
+
   return (
     <span
       role="img"
       aria-label="MyAgent — Your Personal AI Agent"
       style={{
         fontSize: toFontSize(height),
-        display: "inline-block",
+        display: "inline-grid",
+        gridTemplateColumns: `${MARK_RATIO}em auto`,
+        columnGap: `${0.3 * MARK_RATIO}em`,
+        alignItems: "center",
         lineHeight: 1,
       }}
     >
-      <img
-        src={myAgentLockupLight}
-        alt=""
-        aria-hidden="true"
-        className="block dark:hidden"
-        style={{ height: "1.35em", width: "auto", maxWidth: "min(82vw, 100%)" }}
-      />
-      <img
-        src={myAgentLockupDark}
-        alt=""
-        aria-hidden="true"
-        className="hidden dark:block"
-        style={{ height: "1.35em", width: "auto", maxWidth: "min(82vw, 100%)" }}
-      />
+      <span style={{ width: `${MARK_RATIO}em`, height: `${MARK_RATIO}em` }}>{mark}</span>
+      <Wordmark size="1em" />
+      <span style={{ gridColumn: 2, display: "flex", alignItems: "center", gap: "0.7em", fontSize: "0.27em", marginTop: "0.1em" }}>
+        <Tagline />
+        <Rule style={{ flex: 1 }} />
+      </span>
     </span>
   );
 };
 
 export const MYAGENT_TAGLINE = TAGLINE;
-export const MYAGENT_MARK_SRC = myAgentMark;
