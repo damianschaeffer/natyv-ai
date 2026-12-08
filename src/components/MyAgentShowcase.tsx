@@ -208,9 +208,9 @@ const MyAgentShowcase = () => {
             className="relative z-10 group inline-flex flex-col items-center"
             aria-label="Visit MyAgent (opens in a new tab)"
           >
-            <span className="group-hover:scale-[1.03] transition-transform inline-flex items-start gap-2">
+            <span className="group-hover:scale-[1.03] transition-transform relative inline-flex">
               <MyAgentLockup height="clamp(2.75rem, 5.5vw, 4.75rem)" layout="stacked" />
-              <ExternalLink className="w-3.5 h-3.5 md:w-4 md:h-4 mt-1 text-muted-foreground/60 group-hover:text-foreground transition-colors flex-shrink-0" aria-hidden="true" />
+              <ExternalLink className="absolute top-0 -right-6 md:-right-7 w-3.5 h-3.5 md:w-4 md:h-4 mt-1 text-muted-foreground/60 group-hover:text-foreground transition-colors flex-shrink-0" aria-hidden="true" />
             </span>
           </motion.a>
 
