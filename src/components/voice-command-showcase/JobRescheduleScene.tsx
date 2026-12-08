@@ -3,6 +3,7 @@
 // Animates the 3pm "Water heater" job moving from Today→Thursday 9am, then an
 // outbound team SMS. Pairs with the plumber-truck-voice clip.
 import { motion, AnimatePresence } from "framer-motion";
+import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
 
 const BRAND_BLUE = "#1077FA";
 const INK = "#0d0d1e";
@@ -56,18 +57,12 @@ export function JobRescheduleScene({ timelinePosition }: { timelinePosition: num
               width: 14,
               height: 14,
               borderRadius: 3,
-              background: BRAND_BLUE,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <svg viewBox="24 24 152 152" width={10} height={10} aria-hidden="true">
-              <path
-                d="M100 34 Q108 88 166 100 Q108 112 100 166 Q92 112 34 100 Q92 88 100 34Z"
-                fill="#ffffff"
-              />
-            </svg>
+            <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
           </div>
           <span style={{ fontSize: 10, fontWeight: 600 }}>
             <span style={{ color: BRAND_BLUE }}>My</span>
