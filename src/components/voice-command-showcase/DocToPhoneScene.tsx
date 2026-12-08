@@ -3,7 +3,7 @@
 // Pairs with doc-to-phone cinematic clip. Animates inbox search, PDF match,
 // PDF card slide, then iMessage delivery with read receipt.
 import { motion, AnimatePresence } from "framer-motion";
-import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
+import { MyAgentMark } from "@/components/brand/MyAgentLogo";
 
 const BRAND_BLUE = "#1077FA";
 const IMESSAGE_BLUE = "#1077FA";
@@ -76,7 +76,7 @@ export function DocToPhoneScene({ timelinePosition }: { timelinePosition: number
               justifyContent: "center",
             }}
           >
-            <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+            <MyAgentMark />
           </div>
           <span style={{ fontSize: 10, fontWeight: 600 }}>
             <span style={{ color: BRAND_BLUE }}>My</span>

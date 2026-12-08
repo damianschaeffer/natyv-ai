@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
+import { MyAgentMark } from "@/components/brand/MyAgentLogo";
 
 // Same North Star path used by MyAgentBrandLogo in MyAgentShowcase.tsx —
 // keeping the exact MyAgent identity mark on the chip.
@@ -106,7 +106,7 @@ const StickyDualCTA = () => {
                         }}
                         aria-hidden="true"
                       >
-                        <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+                        <MyAgentMark />
                       </span>
                       <span style={{ whiteSpace: "nowrap" }}>
                         <span className="text-primary">My</span>
@@ -137,7 +137,7 @@ const StickyDualCTA = () => {
                       }}
                       aria-hidden="true"
                     >
-                      <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+                      <MyAgentMark />
                     </span>
                     <span style={{ whiteSpace: "nowrap" }}>
                       <span className="text-primary">My</span>

@@ -1,0 +1,93 @@
+/* MyAgent squircle mark. 1em = one unit of the 24-unit tile (font-size is set to size / 24). */
+/* Brand blue for the mark: #1077FA on light surfaces, #1C82FB on dark (the default tile colour). */
+:root { --am-brand: #1077FA; }
+.dark, [data-theme="dark"] { --am-brand: #1C82FB; }
+.am { position: relative; display: inline-block; flex: none; vertical-align: middle; perspective: 90em; --am-tr: 600ms; }
+.am-hop, .am-head { position: absolute; inset: 0; transform-style: preserve-3d; }
+.am-head { transition: transform var(--am-tr) cubic-bezier(.3,.7,.2,1); }
+.am-edge { position: absolute; inset: 0; border-radius: 22.5%; transform: translateZ(calc(var(--z) * -.18em)); }
+.am-face { position: absolute; inset: 0; border-radius: 22.5%; background: var(--am-c); box-shadow: inset 0 .33em 0 rgba(255,255,255,.22), inset 0 -.55em 0 rgba(0,0,0,.14); }
+.am-feat { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(.08em); filter: drop-shadow(0 .55em .65em rgba(0,25,80,.28)); }
+.am-feat * { transform-box: fill-box; transform-origin: center; }
+.am-eyes, .am-eye-s { transition: transform var(--am-tr) cubic-bezier(.3,.7,.2,1); }
+.am-eye { fill: #fff; transition: transform var(--am-tr), opacity calc(var(--am-tr) * .6); animation: am-blink 4.2s infinite; }
+.am-arc { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; opacity: 0; transition: opacity calc(var(--am-tr) * .6), transform var(--am-tr); }
+.am-wave { opacity: 0; transition: opacity var(--am-tr); }
+.am-wave rect { fill: #fff; }
+
+/* Fill mode: the mark sizes itself to its container (container query units). */
+.am-fill { display: block; width: 100%; height: 100%; container-type: size; }
+.am-fill > .am { width: 100% !important; height: 100% !important; font-size: calc(100cqmin / 24) !important; }
+/* Ground shadow: a soft contact shadow under the tile that follows the head turn. */
+.am-ground { position: absolute; left: 50%; top: calc(100% + .65em); width: 18.5em; height: 2.4em; margin-left: -9.25em; border-radius: 50%; background: radial-gradient(closest-side, var(--am-shadow, rgba(8,22,55,.38)), transparent); transition: transform var(--am-tr) cubic-bezier(.3,.7,.2,1); pointer-events: none; }
+.am--glance .am-ground { transform: translateX(-2.6em) scaleX(.85); }
+.am--thinking .am-ground { transform: translateX(1.5em) scaleX(.9); }
+.am--done .am-ground { transform: translateX(1em) scaleX(.92); }
+.am--read .am-ground { transform: translateX(.8em); }
+.am--listening .am-ground { transform: translateX(-.6em); }
+
+@keyframes am-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes am-vbar { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(2); } }
+@keyframes am-vbar-soft { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1.1); } }
+@keyframes am-nod { 0%, 100% { transform: rotateX(0); } 40% { transform: rotateX(7deg); } }
+@keyframes am-hopup { 0% { transform: translateY(0); } 35% { transform: translateY(-.16em); } 70% { transform: translateY(0); } 85% { transform: translateY(-.04em); } 100% { transform: translateY(0); } }
+@keyframes am-scan { 0%, 100% { transform: translateX(-1.5px); } 50% { transform: translateX(1.5px); } }
+@keyframes am-eyehop { 0%, 100% { transform: scaleY(.4) translateY(0); } 50% { transform: scaleY(.4) translateY(-2.4px); } }
+@keyframes am-recall { 0%, 10% { transform: translate(0, 0); } 25%, 45% { transform: translate(-1.2px, -1.6px); } 58%, 100% { transform: translate(0, 0); } }
+@keyframes am-gotnod { 0%, 55% { transform: rotateX(0); } 65% { transform: rotateX(8deg); } 80%, 100% { transform: rotateX(0); } }
+@keyframes am-slowblink { 0%, 20% { transform: scaleY(1); } 45%, 60% { transform: scaleY(.1); } 85%, 100% { transform: scaleY(1); } }
+
+/* Glance: the resting brand pose. The whole head looks toward 1:30; the eyes stay put on the face. */
+.am--glance .am-head { transform: rotateX(26deg) rotateY(26deg); }
+/* Listening */
+.am--listening .am-head { transform: rotateY(-8deg) rotateX(5deg); }
+.am--listening .am-eyes { transform: translateY(-.9px); }
+.am--listening .am-eye-s { transform: scale(1.1, .85); }
+.am--listening .am-wave { opacity: 1; }
+.am--listening .am-wave rect { animation: am-vbar-soft 1.2s ease-in-out infinite; }
+/* Thinking */
+.am--thinking .am-head { transform: rotateX(16deg) rotateY(-14deg); }
+.am--thinking .am-eyes { transform: translate(-1.3px, -2.2px); }
+.am--thinking .am-eye-s { transform: scale(.85); }
+/* Speaking */
+.am--speaking .am-head { animation: am-nod 1.6s ease-in-out infinite; }
+.am--speaking .am-eyes { transform: translateY(-1px); }
+.am--speaking .am-eye-s { transform: scaleY(.75); }
+.am--speaking .am-wave { opacity: 1; }
+.am--speaking .am-wave rect { animation: am-vbar .5s ease-in-out infinite; }
+.am-wave rect:nth-child(2) { animation-delay: -.12s; }
+.am-wave rect:nth-child(3) { animation-delay: -.24s; }
+.am-wave rect:nth-child(4) { animation-delay: -.06s; }
+.am-wave rect:nth-child(5) { animation-delay: -.18s; }
+/* Needs you */
+.am--needs .am-head { animation: am-nod .8s ease-in-out infinite; }
+.am--needs .am-eye-s { transform: scale(1.1, 1.15); }
+/* Done: the wink */
+.am--done .am-head { transform: rotateY(14deg) rotateZ(-5deg); }
+.am--done .am-hop { animation: am-hopup .8s ease-out; }
+.am--done .am-eye-r .am-eye { opacity: 0; animation: none; transform: scaleY(.2); }
+.am--done .am-eye-r .am-arc { opacity: 1; }
+/* Connecting */
+.am--connecting .am-head { transform: rotateX(-12deg); }
+.am--connecting .am-eyes { transform: translateY(1px); }
+.am--connecting .am-eye { opacity: 0; animation: none; transform: scaleY(.2); }
+.am--connecting .am-arc { opacity: 1; transform: rotate(180deg); }
+/* Working: reading */
+.am--read .am-head { transform: rotateY(10deg) rotateX(-6deg); }
+.am--read .am-eyes { animation: am-scan 1.8s ease-in-out infinite; }
+.am--read .am-eye-s { transform: scaleY(.4); }
+.am--read .am-eye { animation: none; }
+/* Working: busy */
+.am--hop .am-eye { animation: am-eyehop .6s ease-in-out infinite; }
+.am--hop .am-eye-r .am-eye { animation-delay: .3s; }
+/* Learning: got it */
+.am--gotit .am-eyes { animation: am-recall 2.4s ease-in-out infinite; }
+.am--gotit .am-head { animation: am-gotnod 2.4s ease-in-out infinite; }
+/* Learning: absorb */
+.am--absorb .am-head { transform: rotateX(-6deg); }
+.am--absorb .am-eye { animation: am-slowblink 2.6s ease-in-out infinite; }
+
+.am--static *, .am--static { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .am *, .am { animation: none !important; transition: none !important; }
+}

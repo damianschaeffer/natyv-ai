@@ -3,7 +3,7 @@
 // Animates Thursday 2pm "Budget review" tile + outbound SMS card in sync with
 // the airpods-walk-and-dictate clip's voice command.
 import { motion, AnimatePresence } from "framer-motion";
-import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
+import { MyAgentMark } from "@/components/brand/MyAgentLogo";
 
 const BRAND_BLUE = "#1077FA";
 const INK = "#f8fafc";
@@ -62,7 +62,7 @@ export function CalendarAddScene({ timelinePosition }: { timelinePosition: numbe
               justifyContent: "center",
             }}
           >
-            <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+            <MyAgentMark />
           </div>
           <span style={{ fontSize: 10, fontWeight: 600 }}>
             <span style={{ color: BRAND_BLUE }}>My</span>

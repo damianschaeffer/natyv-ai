@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Sparkles, Rocket, ShieldCheck, X, CalendarDays, UserRound } from "lucide-react";
-import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
+import { MyAgentMark } from "@/components/brand/MyAgentLogo";
 
 type CtaMode = "cal" | "link";
 
@@ -247,7 +247,7 @@ const StartHereOffers = () => {
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-primary/40 bg-primary/10 text-foreground font-poppins font-semibold text-sm hover:bg-primary/15 transition-colors"
           >
             <span className="inline-flex items-center justify-center w-4 h-4 rounded-[3px] flex-shrink-0" aria-hidden="true">
-              <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
+              <MyAgentMark />
             </span>
             Meet MyAgent — free
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
