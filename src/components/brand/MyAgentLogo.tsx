@@ -39,6 +39,10 @@ const TAGLINE = "Your Personal AI Agent";
 const ACCENT = "hsl(var(--primary))";
 /** Mark size relative to the wordmark (the approved lockup ratio). */
 const MARK_RATIO = 1.36;
+/** Inline lockup tuning (measured on the rendered glance pose; see MyAgentLockup). */
+// taglineNudge lines the ink of the "Y" up with the ink of the "M" (their side bearings differ);
+// inkEq evens out the visible gaps either side of the tagline. Both in tagline em.
+const INLINE = { tagline: 0.27, ruleGap: 0.7, rowTop: 0.03, floorStart: 0, shadowLift: 0, taglineNudge: 0.204, inkEq: -0.037 };
 
 const toFontSize = (height: number | string) =>
   typeof height === "number" ? `${height}px` : height;
@@ -143,6 +147,19 @@ export const MyAgentLockup = ({
     );
   }
 
+  // Inline geometry, in wordmark em unless noted. The left rule is the floor the mark hovers over:
+  // it starts under the tile's left edge and stops one rule-gap short of the tagline, which starts
+  // under the M. Both rules sit on one line, and the mark's ground shadow rests on that line.
+  const gapCol = 0.3 * MARK_RATIO; // mark -> wordmark
+  const tag = INLINE.tagline; // tagline size
+  const ruleGap = INLINE.ruleGap; // rule <-> tagline, in tagline em
+  const rowTop = INLINE.rowTop; // mark box bottom -> tagline row top
+  const floorStart = INLINE.floorStart; // floor left inset under the turned tile
+  const floorWidth = (MARK_RATIO + gapCol - floorStart) / tag - ruleGap + INLINE.taglineNudge + INLINE.inkEq; // tagline em
+  const unit = MARK_RATIO / 24; // one mark unit, in wordmark em
+  const ruleY = rowTop + tag / 2; // below the mark box
+  const groundTop = ruleY / unit - 1.2 - INLINE.shadowLift; // mark units (shadow is 2.4 units tall)
+
   return (
     <span
       role="img"
@@ -151,15 +168,27 @@ export const MyAgentLockup = ({
         fontSize: toFontSize(height),
         display: "inline-grid",
         gridTemplateColumns: `${MARK_RATIO}em auto`,
-        columnGap: `${0.3 * MARK_RATIO}em`,
+        columnGap: `${gapCol}em`,
         alignItems: "center",
         lineHeight: 1,
       }}
     >
-      <span style={{ width: `${MARK_RATIO}em`, height: `${MARK_RATIO}em` }}>{mark}</span>
+      <span style={{ width: `${MARK_RATIO}em`, height: `${MARK_RATIO}em`, ["--am-ground-top" as string]: `calc(100% + ${groundTop.toFixed(3)}em)` }}>{mark}</span>
       <Wordmark size="1em" />
-      <span style={{ gridColumn: 2, display: "flex", alignItems: "center", gap: "0.7em", fontSize: "0.27em", marginTop: "0.1em" }}>
-        <Tagline />
+      <span
+        style={{
+          gridColumn: "1 / span 2",
+          display: "flex",
+          alignItems: "center",
+          fontSize: `${tag}em`,
+          marginTop: `${rowTop / tag}em`,
+          paddingLeft: `${floorStart / tag}em`,
+        }}
+      >
+        <Rule style={{ width: `${floorWidth}em`, flex: "none" }} />
+        <span style={{ marginLeft: `${ruleGap - INLINE.inkEq}em`, marginRight: `${ruleGap}em` }}>
+          <Tagline />
+        </span>
         <Rule style={{ flex: 1 }} />
       </span>
     </span>
