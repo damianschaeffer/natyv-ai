@@ -40,8 +40,7 @@ const ACCENT = "hsl(var(--primary))";
 /** Mark size relative to the wordmark (the approved lockup ratio). */
 const MARK_RATIO = 1.36;
 /** Inline lockup tuning (measured on the rendered glance pose; see MyAgentLockup). */
-// mInk lines the tagline's ink up with the M's ink (the M has a wider side bearing). Wordmark em.
-const INLINE = { mark: 1.5, gap: 0.4, tagline: 0.27, tagGap: 0.16, mInk: 0.055 };
+const INLINE = { mark: 1.5, gap: 0.4 };
 
 const toFontSize = (height: number | string) =>
   typeof height === "number" ? `${height}px` : height;
@@ -65,7 +64,7 @@ const Rule = ({ style }: { style?: CSSProperties }) => (
   <span aria-hidden="true" style={{ display: "block", height: "max(1.5px, 0.1em)", background: ACCENT, borderRadius: 1, ...style }} />
 );
 
-const Tagline = ({ muted = false }: { muted?: boolean }) => (
+const Tagline = () => (
   <span
     style={{
       fontFamily: "Poppins, sans-serif",
@@ -74,10 +73,19 @@ const Tagline = ({ muted = false }: { muted?: boolean }) => (
       lineHeight: 1,
       whiteSpace: "nowrap",
       letterSpacing: "0.01em",
-      color: `hsl(var(--foreground) / ${muted ? 0.7 : 0.85})`,
+      color: "hsl(var(--foreground) / 0.85)",
     }}
   >
     {TAGLINE}
+  </span>
+);
+
+/** Tagline centred between two rules that span the wordmark's width (shared by both layouts). */
+const TaglineRow = () => (
+  <span style={{ display: "flex", alignItems: "center", alignSelf: "stretch", gap: "0.5em", fontSize: "0.28em", marginTop: "0.85em" }}>
+    <Rule style={{ flex: 1 }} />
+    <Tagline />
+    <Rule style={{ flex: 1 }} />
   </span>
 );
 
@@ -110,8 +118,8 @@ export const MyAgentLogo = ({ height = 56, animate = true }: { height?: number |
  * lockup scales as one unit (pass a clamp() for fluid sizing).
  *
  *   • layout "inline" (default): mark left of the wordmark, centred on the
- *     wordmark + tagline block; quiet sentence-case tagline under the
- *     wordmark starting on the M. No rules (approved option C).
+ *     wordmark + tagline block; under the wordmark, the same tagline row as
+ *     the stacked layout (tagline centred between two rules), at its width.
  *   • layout "stacked": mark centred above the wordmark, tagline centred
  *     under it between two rules that span the wordmark.
  */
@@ -137,18 +145,14 @@ export const MyAgentLockup = ({
       >
         <span style={{ width: `${m}em`, height: `${m}em`, marginBottom: `${0.5}em` }}>{mark}</span>
         <Wordmark size="1em" />
-        <span style={{ display: "flex", alignItems: "center", alignSelf: "stretch", gap: "0.5em", fontSize: "0.28em", marginTop: "0.85em" }}>
-          <Rule style={{ flex: 1 }} />
-          <Tagline />
-          <Rule style={{ flex: 1 }} />
-        </span>
+        <TaglineRow />
       </span>
     );
   }
 
-  // Inline (approved option C, 2026-12-08): mark centred on the wordmark + tagline block, tagline in
-  // quiet sentence case under the wordmark, its ink starting on the M's ink. No rules, so nothing
-  // competes with the mark's ground shadow.
+  // Inline (approved 2026-12-08): mark centred on the wordmark + tagline block. The tagline row is the
+  // stacked one exactly (same size, rules and gaps), spanning the wordmark's width; no rule runs under
+  // the mark, so nothing competes with its ground shadow.
   return (
     <span
       role="img"
@@ -156,11 +160,9 @@ export const MyAgentLockup = ({
       style={{ fontSize: toFontSize(height), display: "inline-flex", alignItems: "center", gap: `${INLINE.gap}em`, lineHeight: 1 }}
     >
       <span style={{ width: `${INLINE.mark}em`, height: `${INLINE.mark}em`, flex: "none" }}>{mark}</span>
-      <span style={{ display: "block" }}>
+      <span style={{ display: "inline-flex", flexDirection: "column", lineHeight: 1 }}>
         <Wordmark size="1em" />
-        <span style={{ display: "block", fontSize: `${INLINE.tagline}em`, marginTop: `${INLINE.tagGap / INLINE.tagline}em`, paddingLeft: `${INLINE.mInk / INLINE.tagline}em` }}>
-          <Tagline muted />
-        </span>
+        <TaglineRow />
       </span>
     </span>
   );
