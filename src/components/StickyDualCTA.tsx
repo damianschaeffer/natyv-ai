@@ -3,11 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
 
 // Same North Star path used by MyAgentBrandLogo in MyAgentShowcase.tsx —
 // keeping the exact MyAgent identity mark on the chip.
-const NORTH_STAR_PATH =
-  "M100 34 Q108 88 166 100 Q108 112 100 166 Q92 112 34 100 Q92 88 100 34Z";
 
 // Always-on conversion path: visible from the very top of the hero through
 // the entire page, hides only once the footer enters the viewport so the
@@ -99,7 +98,7 @@ const StickyDualCTA = () => {
                       aria-label="MyAgent"
                     >
                       <span
-                        className="inline-flex items-center justify-center bg-primary flex-shrink-0"
+                        className="inline-flex items-center justify-center flex-shrink-0"
                         style={{
                           width: "1em",
                           height: "1em",
@@ -107,12 +106,7 @@ const StickyDualCTA = () => {
                         }}
                         aria-hidden="true"
                       >
-                        <svg
-                          viewBox="24 24 152 152"
-                          style={{ width: "0.8em", height: "0.8em" }}
-                        >
-                          <path d={NORTH_STAR_PATH} fill="#ffffff" />
-                        </svg>
+                        <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
                       </span>
                       <span style={{ whiteSpace: "nowrap" }}>
                         <span className="text-primary">My</span>
@@ -135,7 +129,7 @@ const StickyDualCTA = () => {
                     aria-label="MyAgent"
                   >
                     <span
-                      className="inline-flex items-center justify-center bg-primary flex-shrink-0"
+                      className="inline-flex items-center justify-center flex-shrink-0"
                       style={{
                         width: "1em",
                         height: "1em",
@@ -143,12 +137,7 @@ const StickyDualCTA = () => {
                       }}
                       aria-hidden="true"
                     >
-                      <svg
-                        viewBox="24 24 152 152"
-                        style={{ width: "0.8em", height: "0.8em" }}
-                      >
-                        <path d={NORTH_STAR_PATH} fill="#ffffff" />
-                      </svg>
+                      <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
                     </span>
                     <span style={{ whiteSpace: "nowrap" }}>
                       <span className="text-primary">My</span>

@@ -27,11 +27,9 @@
  *     the lockup scales fluidly with the viewport.
  */
 
-import myAgentLockupBlack from "@/assets/brand/myagent/myagent-extended-lockup-black-approved-20260608.png";
-import myAgentLockupWhite from "@/assets/brand/myagent/myagent-extended-lockup-white-approved-20260608.png";
-
-const NORTH_STAR_PATH =
-  "M100 34 Q108 88 166 100 Q108 112 100 166 Q92 112 34 100 Q92 88 100 34Z";
+import myAgentLockupDark from "@/assets/brand/myagent/myagent-lockup-dark-20261208.png";
+import myAgentLockupLight from "@/assets/brand/myagent/myagent-lockup-light-20261208.png";
+import myAgentMark from "@/assets/brand/myagent/myagent-mark-20261208.png";
 
 const TAGLINE = "Your Personal AI Agent";
 
@@ -39,8 +37,8 @@ const toFontSize = (height: number | string) =>
   typeof height === "number" ? `${height}px` : height;
 
 /**
- * MyAgent logo — blue rounded-square icon with the white North Star
- * mark + the "MyAgent" wordmark in Poppins 700 ("My" in primary blue,
+ * MyAgent logo — the squircle agent mark (approved 2026-12-08: 3D squircle
+ * head turned up-right, squircle eyes) + the "MyAgent" wordmark in Poppins 700 ("My" in primary blue,
  * "Agent" in white). Default height 56px.
  */
 export const MyAgentLogo = ({ height = 56 }: { height?: number | string }) => {
@@ -60,22 +58,12 @@ export const MyAgentLogo = ({ height = 56 }: { height?: number | string }) => {
         lineHeight: 1,
       }}
     >
-      <span
-        style={{
-          width: "1em",
-          height: "1em",
-          borderRadius: "0.227em",
-          background: "hsl(var(--primary))",
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexShrink: 0,
-        }}
-      >
-        <svg width="0.8em" height="0.8em" viewBox="24 24 152 152">
-          <path d={NORTH_STAR_PATH} fill="#ffffff" />
-        </svg>
-      </span>
+      <img
+        src={myAgentMark}
+        alt=""
+        aria-hidden="true"
+        style={{ width: "1.15em", height: "1.15em", display: "block", flexShrink: 0 }}
+      />
       <span
         style={{
           fontFamily: "Poppins, sans-serif",
@@ -102,9 +90,7 @@ export const MyAgentLogo = ({ height = 56 }: { height?: number | string }) => {
  * fluid scaling with viewport width.
  *
  * Geometry (constant at every scale):
- *   • star container width / height = 1em (= logo height)
- *   • star → wordmark gap = 0.25em
- *   • star border-radius = 0.227em
+ *   • mark → wordmark gap = 0.25em
  *   • eyebrow rules thickness = 0.045em (scales with the rest)
  *   • tagline font-size = 0.297em (sized so its natural width fills
  *     the available column edge-to-edge)
@@ -122,14 +108,14 @@ export const MyAgentLockup = ({ height = 56 }: { height?: number | string }) => 
       }}
     >
       <img
-        src={myAgentLockupWhite}
+        src={myAgentLockupLight}
         alt=""
         aria-hidden="true"
         className="block dark:hidden"
         style={{ height: "1.35em", width: "auto", maxWidth: "min(82vw, 100%)" }}
       />
       <img
-        src={myAgentLockupBlack}
+        src={myAgentLockupDark}
         alt=""
         aria-hidden="true"
         className="hidden dark:block"
@@ -140,4 +126,4 @@ export const MyAgentLockup = ({ height = 56 }: { height?: number | string }) => 
 };
 
 export const MYAGENT_TAGLINE = TAGLINE;
-export const MYAGENT_NORTH_STAR_PATH = NORTH_STAR_PATH;
+export const MYAGENT_MARK_SRC = myAgentMark;

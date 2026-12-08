@@ -15,7 +15,7 @@ import {
   Target,
   Compass,
 } from "lucide-react";
-import { MYAGENT_NORTH_STAR_PATH } from "@/components/brand/MyAgentLogo";
+import { MYAGENT_MARK_SRC as myAgentMark } from "@/components/brand/MyAgentLogo";
 
 // Final binary fork — anyone who scrolled to the bottom without clicking
 // gets one last clean choice between the two offers. Cards intentionally
@@ -144,7 +144,7 @@ const TwoPathsFooter = () => {
                 aria-label="MyAgent"
               >
                 <span
-                  className="inline-flex items-center justify-center bg-primary flex-shrink-0"
+                  className="inline-flex items-center justify-center flex-shrink-0"
                   style={{
                     width: "1em",
                     height: "1em",
@@ -152,12 +152,7 @@ const TwoPathsFooter = () => {
                   }}
                   aria-hidden="true"
                 >
-                  <svg
-                    viewBox="24 24 152 152"
-                    style={{ width: "0.8em", height: "0.8em" }}
-                  >
-                    <path d={MYAGENT_NORTH_STAR_PATH} fill="#ffffff" />
-                  </svg>
+                  <img src={myAgentMark} alt="" aria-hidden="true" style={{ width: "100%", height: "100%", display: "block" }} />
                 </span>
                 <span style={{ whiteSpace: "nowrap" }}>
                   <span style={{ color: "hsl(var(--primary))" }}>My</span>
