@@ -115,8 +115,10 @@ const NatyvConciergeWidget = () => {
   }, [isServicesRoute]);
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
+    const params = new URLSearchParams(location.search);
+    const requested = params.get("chat") === "open" || location.hash === "#chat" || location.hash === "#chat-open";
+    setIsOpen(requested);
+  }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
