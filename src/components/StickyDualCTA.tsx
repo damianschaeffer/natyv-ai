@@ -77,7 +77,7 @@ const StickyDualCTA = () => {
               >
                 <Button
                   variant="outline"
-                  className="w-full h-11 sm:h-10 px-3 sm:px-5 text-xs sm:text-sm font-poppins font-semibold rounded-full bg-background/90 hover:bg-background border border-foreground/30 hover:border-foreground/50 text-foreground transition-all"
+                  className="w-full h-11 sm:h-10 px-3 sm:px-5 text-xs sm:text-sm font-poppins font-medium rounded-full bg-background/90 hover:bg-background border border-foreground/30 hover:border-foreground/50 text-foreground transition-all"
                 >
                   {/* "[lockup] Free Trial" wrapped as a SINGLE flex child
                       so Button's gap-2 only applies between this block
@@ -156,7 +156,7 @@ const StickyDualCTA = () => {
                 to="/advisory"
                 className="flex-1 sm:flex-initial max-w-[220px] sm:max-w-none"
               >
-                <Button className="w-full h-11 sm:h-10 px-3 sm:px-5 text-xs sm:text-sm font-poppins font-semibold rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all">
+                <Button className="w-full h-11 sm:h-10 px-3 sm:px-5 text-xs sm:text-sm font-poppins font-medium rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all">
                   <span className="hidden sm:inline">AI Assessment</span>
                   <span className="sm:hidden">Assess</span>
                   <ArrowRight className="ml-1 sm:ml-1.5 w-3.5 h-3.5" />

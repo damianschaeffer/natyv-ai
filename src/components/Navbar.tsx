@@ -170,11 +170,11 @@ const Navbar = () => {
   // Match the MyAgent chrome look: Poppins, 16px, semibold — Inter 14px
   // regular was live but still read as a smaller, lighter typeface.
   const desktopNavClass = (active: boolean) =>
-    `font-poppins text-base font-semibold leading-none whitespace-nowrap transition-colors hover:text-primary ${
+    `font-poppins text-base font-medium leading-none whitespace-nowrap transition-colors hover:text-primary ${
       active ? "text-primary" : "text-foreground"
     }`;
   const mobileNavClass =
-    "font-poppins text-xl font-semibold text-foreground hover:text-primary transition-colors";
+    "font-poppins text-xl font-medium text-foreground hover:text-primary transition-colors";
 
   return (
     <>
