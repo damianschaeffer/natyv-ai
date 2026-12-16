@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite-react-ssg build",
+    "build": "npm run guard:brand-preflight && vite-react-ssg build",
     "build:csr": "vite build",
     "build:dev": "vite-react-ssg build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "guard:brand-preflight": "node scripts/brand-preflight.mjs && node scripts/brand-preflight.mjs --self-test"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
