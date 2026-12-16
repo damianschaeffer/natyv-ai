@@ -10,7 +10,7 @@ const solidButtonClass =
 const outlineButtonClass =
   "rounded-full border-primary/75 bg-background/80 shadow-[0_0_0_2px_hsl(var(--primary)/0.18),0_10px_28px_-16px_hsl(var(--primary))] ring-1 ring-primary/25 backdrop-blur-md transition-all hover:border-primary hover:bg-background/90 hover:ring-primary/40";
 const headerButtonClass =
-  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full px-2 font-poppins font-semibold text-[10px] sm:h-9 sm:px-3 sm:text-xs md:px-4 md:text-sm [&_svg]:size-3 sm:[&_svg]:size-3.5";
+  "inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full px-2 font-poppins font-medium text-[10px] sm:h-9 sm:px-3 sm:text-xs md:px-4 md:text-sm [&_svg]:size-3 sm:[&_svg]:size-3.5";
 
 const externalLinkProps = {
   target: "_blank",
@@ -32,7 +32,7 @@ export function HeaderConversionCTAs({ mobile = false }: HeaderConversionCTAsPro
         <a
           href={MYAGENT_DEMO_URL}
           {...externalLinkProps}
-          className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 font-poppins text-sm font-semibold ${solidButtonClass}`}
+          className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 font-poppins text-sm font-medium ${solidButtonClass}`}
         >
           <Play className="size-4 fill-current" aria-hidden="true" />
           Demo
@@ -40,7 +40,7 @@ export function HeaderConversionCTAs({ mobile = false }: HeaderConversionCTAsPro
         <a
           href={CONSULTATION_URL}
           {...externalLinkProps}
-          className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border px-5 font-poppins text-sm font-semibold ${outlineButtonClass}`}
+          className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border px-5 font-poppins text-sm font-medium ${outlineButtonClass}`}
         >
           <CalendarDays className="size-4 text-primary" aria-hidden="true" />
           Book Free Call
@@ -48,7 +48,7 @@ export function HeaderConversionCTAs({ mobile = false }: HeaderConversionCTAsPro
         <a
           href={MYAGENT_TRIAL_URL}
           {...externalLinkProps}
-          className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 font-poppins text-sm font-semibold ${solidButtonClass}`}
+          className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 font-poppins text-sm font-medium ${solidButtonClass}`}
         >
           <Sparkles className="size-4" aria-hidden="true" />
           Start Free Trial
