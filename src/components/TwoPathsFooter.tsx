@@ -6,7 +6,6 @@ import {
   Clock,
   CreditCard,
   CheckCircle,
-  ShieldCheck,
   Lock,
   User,
   Calendar,
@@ -32,7 +31,6 @@ export const MYAGENT_BADGES = [
   { Icon: Clock, label: "14-Day Free Trial" },
   { Icon: CreditCard, label: "No Credit Card" },
   { Icon: CheckCircle, label: "Cancel Anytime" },
-  { Icon: ShieldCheck, label: "SOC 2 Compliant" },
   { Icon: Lock, label: "Data Stays Yours" },
 ];
 

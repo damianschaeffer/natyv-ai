@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cpu, Mic, PhoneCall, Server, Shield, Layers } from "lucide-react";
+import { Cpu, Mic, PhoneCall, Server, Layers } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
 
 // Static headline — same pattern as Solutions / MyAgent.com section headers
@@ -20,7 +20,6 @@ const PILLS = [
   { Icon: Mic, label: "Voice + audio" },
   { Icon: PhoneCall, label: "Telephony native" },
   { Icon: Server, label: "Production-grade" },
-  { Icon: Shield, label: "SOC 2 ready" },
 ];
 
 interface Partner {

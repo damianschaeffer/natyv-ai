@@ -10,7 +10,6 @@ import {
   Clock,
   CreditCard,
   CheckCircle,
-  ShieldCheck,
   Lock,
   Play,
   ExternalLink,
@@ -47,7 +46,6 @@ const TRUST_BADGES = [
   { icon: Clock, label: "14-Day Free Trial" },
   { icon: CreditCard, label: "No Credit Card" },
   { icon: CheckCircle, label: "Cancel Anytime" },
-  { icon: ShieldCheck, label: "SOC 2 Compliant" },
   { icon: Lock, label: "Data Stays Yours" },
 ];
 

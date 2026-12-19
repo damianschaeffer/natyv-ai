@@ -36,7 +36,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Is my data safe?",
-    a: "Yes. SOC 2 compliant, your data stays yours, and nothing is shared across businesses.",
+    a: "Yes. Your data stays yours, and nothing is shared across businesses.",
   },
 ];
 
