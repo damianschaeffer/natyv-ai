@@ -13,7 +13,7 @@ const Partners = () => {
         <title>Partners · The Stack Behind Your Agent · Natyv AI</title>
         <meta
           name="description"
-          content="The tier-1 vendors and infrastructure behind every Natyv AI agent — LLM-agnostic, voice-native, telephony-ready, and SOC 2 ready."
+          content="The tier-1 vendors and infrastructure behind every Natyv AI agent — LLM-agnostic, voice-native, telephony-ready."
         />
         <link rel="canonical" href="https://natyv.ai/partners" />
         <meta property="og:title" content="Partners · Natyv AI" />
