@@ -75,7 +75,7 @@ const RECOMMENDATIONS: Recommendation[] = [
     ],
     tradeoff: "The practice still needs a short onboarding pass and a few days of call-flow tuning before it sounds like the office.",
     myAgentAlternative: "Natyv White-Glove Build deploys the same platform with a local number, tuned scripts, and 90 days of Growth-tier support—the $250 assessment fee credits toward that $999 package when you upgrade.",
-    tags: ["24/7 Smart Phone System", "Lead capture", "After-hours coverage", "Strong API / automation fit"],
+    tags: ["24/7 Smart Phone System coverage", "Lead capture", "After-hours coverage", "Strong API / automation fit"],
     apiFit: "Strong",
     color: "#38bdf8",
   },

@@ -57,7 +57,7 @@ const Services = () => {
       "name": "Natyv AI Service Catalog",
       "provider": { "@id": "https://natyv.ai/#organization" },
       "itemListElement": [
-        { "@type": "OfferCatalog", "name": "Smart Phone System", "description": "A Smart Phone System that turns dumb phone calls into Smart web calls — intake, text follow-up, VIP routing, and call sentiment analysis." },
+        { "@type": "OfferCatalog", "name": "Smart Phone System", "description": "A Smart Phone System that turns phone calls into Smart web calls — intake, text follow-up, VIP routing, and call sentiment analysis." },
         { "@type": "OfferCatalog", "name": "Sales", "description": "Lead generation, qualification, quote generation, recovery, and instant connection." },
         { "@type": "OfferCatalog", "name": "Operations", "description": "Smart scheduling, no-show prevention, review requests, conversation memory, and multi-location cloning." },
         { "@type": "OfferCatalog", "name": "Finance", "description": "Text-to-pay invoicing, A/R recovery, recurring payments, quote-to-cash automation, and mobile card readers." },

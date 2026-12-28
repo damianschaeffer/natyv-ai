@@ -7,8 +7,8 @@ type CategoryChrome = {
 
 /** Light-mode text/border tints measured for >=4.5:1 title on pill fill and >=3:1 pill borders. */
 const LIGHT_CHROME: Record<string, { title: string; pillBorder: string }> = {
-  "#06B6D4": { title: "#0E7490", pillBorder: "#059db6" },
-  "#10B981": { title: "#047857", pillBorder: "#0ea372" },
+  "#06B6D4": { title: "#0E7490", pillBorder: "#059bb4" },
+  "#10B981": { title: "#047857", pillBorder: "#0da170" },
   "#3C83F6": { title: "#1D4ED8", pillBorder: "#3c83f6" },
   "#EF4444": { title: "#B91C1C", pillBorder: "#ef4444" },
   "#FB923C": { title: "#C2410C", pillBorder: "#d07932" },
