@@ -45,7 +45,7 @@ const DETAIL_FIELDS: { id: DetailField; label: string }[] = [
 // example page all read from this so prospects never see two bolted-on reports.
 const SAMPLE = {
   industry: "Dental office",
-  title: "Missed-call capture and 24/7 Smart Phone",
+  title: "Missed-call capture, 24/7",
   subtitle: "Decision ready · 3 ranked options · reviewed against the stated constraints",
   decision: "Start with MyAgent Foundation",
   proofWindow: "7 days · capture after-hours calls and book next-day appointments",
@@ -56,7 +56,7 @@ const SAMPLE = {
 const RECOMMENDATIONS: Recommendation[] = [
   {
     rank: 1,
-    opportunity: "Missed-call capture and 24/7 Smart Phone",
+    opportunity: "Missed-call capture, 24/7",
     score: 91,
     product: "MyAgent Foundation",
     plan: "Foundation voice agent",
@@ -69,13 +69,13 @@ const RECOMMENDATIONS: Recommendation[] = [
       "Best match for 24/7 coverage without a separate overflow vendor.",
     ],
     strengths: [
-      "24/7 Smart Phone coverage with lead capture on every missed call",
+      "24/7 Smart Phone System coverage with lead capture on every missed call",
       "After-hours coverage that books the next available appointment",
       "Strong API / automation fit with the rest of the practice stack",
     ],
     tradeoff: "The practice still needs a short onboarding pass and a few days of call-flow tuning before it sounds like the office.",
     myAgentAlternative: "Natyv White-Glove Build deploys the same platform with a local number, tuned scripts, and 90 days of Growth-tier support—the $250 assessment fee credits toward that $999 package when you upgrade.",
-    tags: ["24/7 Smart Phone", "Lead capture", "After-hours coverage", "Strong API / automation fit"],
+    tags: ["24/7 Smart Phone System", "Lead capture", "After-hours coverage", "Strong API / automation fit"],
     apiFit: "Strong",
     color: "#38bdf8",
   },
@@ -123,7 +123,7 @@ const RECOMMENDATIONS: Recommendation[] = [
       "Easy to try without a contract",
       "Familiar Google account setup",
     ],
-    tradeoff: "Voicemail is not Smart Phone. Missed calls still leak unless someone checks and calls back.",
+    tradeoff: "Voicemail can't do this. Missed calls still leak unless someone checks and calls back.",
     myAgentAlternative: "Ava can keep the Google number as a fallback line while Foundation handles live answer, qualification, and booking.",
     tags: ["Shared number", "Voicemail", "Lowest cost", "Limited API / automation fit"],
     apiFit: "Limited",
