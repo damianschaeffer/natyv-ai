@@ -8,7 +8,7 @@
 
 ## Services
 
-- [Service Catalog](https://natyv.ai/services): 75+ productized AI workflows organized across 6 business functions - Front Desk, Sales, Operations, Finance, Marketing, and Customer Experience.
+- [Service Catalog](https://natyv.ai/services): 75+ productized AI workflows organized across 6 business functions - Smart Phone, Sales, Operations, Finance, Marketing, and Customer Experience.
 - [AI Opportunity Assessment](https://natyv.ai/advisory): Guided AI intake and consultation that ranks the highest-payoff, lowest-lift AI opportunities for a service business before any software purchase or custom build.
 
 ## Products

@@ -44,7 +44,7 @@ const PILLS = [
 const TRUST_BADGES = [
   { icon: Gift, label: "No Setup Fees" },
   { icon: Clock, label: "14-Day Free Trial" },
-  { icon: CreditCard, label: "No Credit Card" },
+  { icon: CreditCard, label: "$0 today" },
   { icon: CheckCircle, label: "Cancel Anytime" },
   { icon: Lock, label: "Data Stays Yours" },
 ];

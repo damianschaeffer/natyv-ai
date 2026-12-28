@@ -112,15 +112,15 @@ interface ServiceFunction {
 const functions: ServiceFunction[] = [
   {
     id: "front-desk",
-    title: "Front Desk",
+    title: "Smart Phone",
     tagline: "Never miss a call. Never lose a lead.",
     icon: Phone,
     color: "#06B6D4", // cyan
     services: [
-      { name: "24/7 Call Answering", icon: Phone, outcome: "Every call answered, even at 2am or during your busiest hour." },
-      { name: "Instant Text Response", icon: MessageSquare, outcome: "Sub-30-second SMS reply to any missed call, web form, or DM." },
-      { name: "Personalized Phone Setup", icon: PhoneCall, outcome: "Custom voice, branded greeting, and call flow tuned to your operations." },
-      { name: "Local Business Number", icon: MapPin, outcome: "Local-area-code line that builds trust with neighborhood callers." },
+      { name: "Smart web calls", icon: Phone, outcome: "Every call answered, even at 2am or during your busiest hour." },
+      { name: "Instant text follow-up", icon: MessageSquare, outcome: "Sub-30-second SMS reply to any missed call, web form, or DM." },
+      { name: "Smart intake", icon: PhoneCall, outcome: "Custom voice, branded greeting, and call flow tuned to your operations." },
+      { name: "Local business number", icon: MapPin, outcome: "Local-area-code line that builds trust with neighborhood callers." },
       { name: "Website Chat Widget", icon: MessageCircle, outcome: "Convert site visitors before they leave — answers in seconds." },
       { name: "Unified Message Inbox", icon: Inbox, outcome: "Calls, texts, DMs, and web chat in one shared inbox." },
       { name: "Lead Conversation Assistant", icon: Bot, outcome: "AI co-pilot that drafts the right reply for every inbound message." },
@@ -129,7 +129,7 @@ const functions: ServiceFunction[] = [
       { name: "Call Recording & Quality", icon: Mic, outcome: "Every call recorded, transcribed, and scored for coaching." },
       { name: "Call Sentiment Analysis", icon: Gauge, outcome: "Catch frustrated callers before they churn — flagged for owner review." },
       { name: "VIP Priority Line", icon: Crown, outcome: "Top clients reach a human path; everyone else is handled cleanly." },
-      { name: "70+ Language Voice Support", icon: Languages, outcome: "Multilingual call answering powered by Gemini Live — every caller in their language." },
+      { name: "70+ Language Voice Support", icon: Languages, outcome: "Multilingual smart calls powered by Gemini Live — every caller in their language." },
     ],
   },
   {
@@ -523,7 +523,7 @@ const HomepageServices = ({
                   >
                     {isExpanded
                       ? "Show less"
-                      : `Show all ${fn.services.length} ${fn.title.toLowerCase()} services`}
+                      : `Show all ${fn.services.length} ${fn.title} services`}
                     <ArrowRight
                       className="w-3.5 h-3.5 transition-transform"
                       style={{
