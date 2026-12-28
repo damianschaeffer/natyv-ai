@@ -85,6 +85,7 @@ import {
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SectionHeader from "@/components/SectionHeader";
+import { getCategoryChrome } from "@/lib/serviceCategoryChrome";
 
 interface Service {
   name: string;
@@ -112,15 +113,15 @@ interface ServiceFunction {
 const functions: ServiceFunction[] = [
   {
     id: "front-desk",
-    title: "Front Desk",
+    title: "Smart Phone System",
     tagline: "Never miss a call. Never lose a lead.",
     icon: Phone,
     color: "#06B6D4", // cyan
     services: [
-      { name: "24/7 Call Answering", icon: Phone, outcome: "Every call answered, even at 2am or during your busiest hour." },
-      { name: "Instant Text Response", icon: MessageSquare, outcome: "Sub-30-second SMS reply to any missed call, web form, or DM." },
-      { name: "Personalized Phone Setup", icon: PhoneCall, outcome: "Custom voice, branded greeting, and call flow tuned to your operations." },
-      { name: "Local Business Number", icon: MapPin, outcome: "Local-area-code line that builds trust with neighborhood callers." },
+      { name: "Smart web calls", icon: Phone, outcome: "Every call answered, even at 2am or during your busiest hour." },
+      { name: "Instant text follow-up", icon: MessageSquare, outcome: "Sub-30-second SMS reply to any missed call, web form, or DM." },
+      { name: "Smart intake", icon: PhoneCall, outcome: "Custom voice, branded greeting, and call flow tuned to your operations." },
+      { name: "Local business number", icon: MapPin, outcome: "Local-area-code line that builds trust with neighborhood callers." },
       { name: "Website Chat Widget", icon: MessageCircle, outcome: "Convert site visitors before they leave — answers in seconds." },
       { name: "Unified Message Inbox", icon: Inbox, outcome: "Calls, texts, DMs, and web chat in one shared inbox." },
       { name: "Lead Conversation Assistant", icon: Bot, outcome: "AI co-pilot that drafts the right reply for every inbound message." },
@@ -129,7 +130,11 @@ const functions: ServiceFunction[] = [
       { name: "Call Recording & Quality", icon: Mic, outcome: "Every call recorded, transcribed, and scored for coaching." },
       { name: "Call Sentiment Analysis", icon: Gauge, outcome: "Catch frustrated callers before they churn — flagged for owner review." },
       { name: "VIP Priority Line", icon: Crown, outcome: "Top clients reach a human path; everyone else is handled cleanly." },
-      { name: "70+ Language Voice Support", icon: Languages, outcome: "Multilingual call answering powered by Gemini Live — every caller in their language." },
+      {
+        name: "70+ Language Voice Support",
+        icon: Languages,
+        outcome: "Multilingual Smart web calls powered by Gemini Live — every caller in their language.",
+      },
     ],
   },
   {
@@ -304,6 +309,17 @@ const HomepageServices = ({
   // Per-pill expand state — clicking a pill reveals its outcome line.
   // Multiple pills can be expanded simultaneously across cards.
   const [expandedPills, setExpandedPills] = useState<Set<string>>(new Set());
+  const [isDarkTheme, setIsDarkTheme] = useState(true);
+
+  useEffect(() => {
+    const readTheme = () => {
+      setIsDarkTheme(document.documentElement.classList.contains("dark"));
+    };
+    readTheme();
+    const observer = new MutationObserver(readTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
   const togglePill = (categoryId: string, serviceName: string) => {
     const key = `${categoryId}::${serviceName}`;
     setExpandedPills((prev) => {
@@ -394,6 +410,7 @@ const HomepageServices = ({
             ? fn.services
             : fn.services.slice(0, VISIBLE_PILLS);
           const hasMore = fn.services.length > VISIBLE_PILLS;
+          const chrome = getCategoryChrome(fn.color, isDarkTheme);
 
           return (
             <motion.article
@@ -443,7 +460,7 @@ const HomepageServices = ({
                   </div>
                   <h3
                     className="font-poppins font-bold text-xl md:text-2xl leading-tight"
-                    style={{ color: fn.color }}
+                    style={{ color: chrome.titleColor }}
                   >
                     {fn.title}
                   </h3>
@@ -471,7 +488,7 @@ const HomepageServices = ({
                         className="overflow-hidden transition-all"
                         style={{
                           background: `${fn.color}14`,
-                          border: `1px solid ${fn.color}55`,
+                          border: `1px solid ${chrome.pillBorder}`,
                           // rounded-full when collapsed, rounded-xl when
                           // expanded so the multi-line shape doesn't read
                           // as a stretched ellipse.
@@ -486,7 +503,7 @@ const HomepageServices = ({
                         >
                           <service.icon
                             className="w-3.5 h-3.5 flex-shrink-0"
-                            style={{ color: fn.color }}
+                            style={{ color: chrome.iconColor }}
                             strokeWidth={2.25}
                             aria-hidden="true"
                           />
@@ -495,14 +512,14 @@ const HomepageServices = ({
                             className={`w-3 h-3 flex-shrink-0 transition-transform duration-200 ${
                               pillExpanded ? "rotate-180" : ""
                             }`}
-                            style={{ color: `${fn.color}cc` }}
+                            style={{ color: chrome.iconColor }}
                             aria-hidden="true"
                           />
                         </button>
                         {pillExpanded && (
                           <div
                             className="px-3 pb-2 pt-1.5 text-[11px] text-foreground/80 leading-relaxed"
-                            style={{ borderTop: `1px solid ${fn.color}26` }}
+                            style={{ borderTop: `1px solid ${chrome.pillBorder}` }}
                           >
                             {service.outcome}
                           </div>
@@ -519,11 +536,11 @@ const HomepageServices = ({
                     type="button"
                     onClick={() => toggleExpanded(fn.id)}
                     className="mt-3 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-0 text-xs font-poppins font-semibold transition-colors hover:opacity-80"
-                    style={{ color: fn.color }}
+                    style={{ color: chrome.expandLinkColor }}
                   >
                     {isExpanded
                       ? "Show less"
-                      : `Show all ${fn.services.length} ${fn.title.toLowerCase()} services`}
+                      : `Show all ${fn.services.length} ${fn.title} services`}
                     <ArrowRight
                       className="w-3.5 h-3.5 transition-transform"
                       style={{

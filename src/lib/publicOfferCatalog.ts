@@ -56,8 +56,8 @@ export const PUBLIC_OFFERS: readonly PublicOffer[] = [
   },
   {
     slug: "ai_front_desk_launch_pack",
-    name: "AI Front Desk Launch Pack",
-    description: "A launch-ready AI front desk package for answering, qualification, and safe handoff.",
+    name: "Smart Phone System Launch Pack",
+    description: "Launch-ready Smart Phone System setup for Smart web calls, qualification, and safe handoff.",
     amountCents: 19900,
     firstChargeCents: 39800,
     recurringCents: 19900,

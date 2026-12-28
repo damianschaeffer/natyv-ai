@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 const FAQS: { q: string; a: string }[] = [
   {
     q: "I don't really know anything about AI — is this for me?",
-    a: "Especially for you. Start by trying the product free at get-myagent.com — play with your own agent, no card, no commitment — then book a call once you've seen it work. You'll get far more out of the conversation, and there's zero pressure.",
+    a: "Especially for you. Start by trying the product free at get-myagent.com — play with your own agent, $0 today to start, no commitment — then book a call once you've seen it work. You'll get far more out of the conversation, and there's zero pressure.",
   },
   {
     q: "What's the difference between Natyv AI and MyAgent?",

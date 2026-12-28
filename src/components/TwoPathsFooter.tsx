@@ -29,7 +29,7 @@ import { MyAgentMark } from "@/components/brand/MyAgentLogo";
 export const MYAGENT_BADGES = [
   { Icon: Gift, label: "No Setup Fees" },
   { Icon: Clock, label: "14-Day Free Trial" },
-  { Icon: CreditCard, label: "No Credit Card" },
+  { Icon: CreditCard, label: "$0 today" },
   { Icon: CheckCircle, label: "Cancel Anytime" },
   { Icon: Lock, label: "Data Stays Yours" },
 ];

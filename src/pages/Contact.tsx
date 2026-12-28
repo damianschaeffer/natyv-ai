@@ -59,7 +59,7 @@ const Contact = () => {
               </div>
               <h2 className="font-poppins font-bold text-lg text-foreground mb-1">Try MyAgent free</h2>
               <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
-                Not ready to talk? Stand up your own agent in 60 seconds — free, no card — then reach out when you're ready.
+                Not ready to talk? Stand up your own agent in 60 seconds — $0 today — then reach out when you're ready.
               </p>
               <a
                 href="https://get-myagent.com"

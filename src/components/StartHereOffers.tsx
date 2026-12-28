@@ -253,7 +253,7 @@ const StartHereOffers = () => {
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
-        <p className="text-xs text-muted-foreground">No credit card · cancel anytime</p>
+        <p className="text-xs text-muted-foreground">$0 today · cancel anytime</p>
       </motion.div>
 
       <AnimatePresence>
